@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --font-heading: "Playfair Display", serif;
+  
+  --color-primary: #d4af37; /* Gold */
+  --color-primary-light: #f3e5ab; /* Light Gold */
+  --color-secondary: #fce4ec; /* Soft Pink / Rose */
+  --color-secondary-dark: #f8bbd0; /* Darker Pink */
+  --color-bg-light: #fffcf9; /* Warm off-white */
+  --color-text-dark: #4a4a4a;
+  --color-text-light: #7a7a7a;
+}
+
+body {
+  background: radial-gradient(circle at top, #fff9f1 0%, #fff2e8 35%, #f7e0d9 100%);
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  smooth-scroll: true;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.snow-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10%;
+  color: rgba(255, 255, 255, 0.85);
+  user-select: none;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) translateX(25px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.flower-emoji {
+  display: inline-flex;
+  animation: float 4s ease-in-out infinite;
+  text-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.flower-emoji:nth-child(odd) {
+  animation-delay: 0.25s;
+}
+
+.flower-emoji:nth-child(even) {
+  animation-delay: 0.85s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for clean look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-light); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-light); 
+  border-radius: 10px;
+}
+
+/* Custom scrollbar for inner scrollable areas */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-primary-light);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
